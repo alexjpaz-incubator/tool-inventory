@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tool Inventory</title>
+  <meta name="description" content="Find any tool: which bag and house it is in.">
+  <meta name="theme-color" content="#a34a0c">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" data-link>
+      <img src="/icons/icon.svg" alt="" width="28" height="28">
+      <span>Tool Inventory</span>
+    </a>
+    <nav>
+      <button type="button" class="icon-btn" popovertarget="drawer" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <nav id="drawer" popover aria-label="Menu"></nav>
+  <div id="offline-banner" class="banner" hidden>You're offline. Showing what you've opened before; changes are disabled.</div>
+  <main id="app" tabindex="-1"><p class="muted center">Loading…</p></main>
+  <footer class="muted center no-print">Updated Dec 24, 2026</footer>
+  <button type="button" id="fab" data-take-photo aria-label="Photograph a tool">
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+  </button>
+  <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+  <input type="file" id="batch-input" accept="image/*" multiple hidden>
+  <dialog id="camera" aria-label="Find or add a tool">
+    <video id="camera-video" playsinline muted></video>
+    <button type="button" id="camera-tap" aria-label="Take the picture"><span class="target"></span></button>
+    <p id="camera-status" role="status"></p>
+    <div id="camera-picked" hidden><div class="shots"></div><button type="button" class="btn btn-primary" id="camera-done"></button></div>
+    <button type="button" id="camera-close" aria-label="Close camera">✕</button>
+  </dialog>
+  <dialog id="bulk-camera" aria-label="Photograph tools one by one">
+    <video id="bulk-video" playsinline muted></video>
+    <div id="bulk-shots" class="shots"></div>
+    <p id="bulk-status" role="status"></p>
+    <div class="bulk-controls">
+      <button type="button" class="btn" id="bulk-done">Done</button>
+      <button type="button" id="bulk-shutter" aria-label="Take picture"></button>
+      <button type="button" class="btn btn-primary" id="bulk-next" disabled>Next tool</button>
+    </div>
+  </dialog>
+  <div id="photo-queue" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
